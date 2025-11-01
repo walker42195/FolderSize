@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mappstorleksvisare - Webb</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-folder-open"></i> Mappstorleksvisare</h1>
+            <p>Analysera mappar och filer i webbläsaren</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="driveSelect">Välj enhet:</label>
+                <select id="driveSelect">
+                    <option value="">Laddar enheter...</option>
+                </select>
+                <button id="customPathBtn" class="btn btn-secondary">
+                    <i class="fas fa-folder-plus"></i> Anpassad sökväg
+                </button>
+            </div>
+
+            <div class="control-group">
+                <input type="text" id="customPath" placeholder="Ange sökväg (t.ex. C:\Users)" style="display: none;">
+                <button id="scanBtn" class="btn btn-primary" disabled>
+                    <i class="fas fa-search"></i> Skanna mapp
+                </button>
+            </div>
+
+            <div class="control-group">
+                <input type="text" id="searchBox" placeholder="Sök mappar och filer...">
+                <button id="exportCsvBtn" class="btn btn-success" disabled>
+                    <i class="fas fa-file-csv"></i> Exportera CSV
+                </button>
+                <button id="exportExcelBtn" class="btn btn-success" disabled>
+                    <i class="fas fa-file-excel"></i> Exportera Excel
+                </button>
+                <button id="chartBtn" class="btn btn-info" disabled>
+                    <i class="fas fa-chart-pie"></i> Visa diagram
+                </button>
+            </div>
+        </div>
+
+        <div class="progress-container" id="progressContainer" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">Förbereder skanning...</div>
+        </div>
+
+        <div class="status-bar">
+            <span id="statusText">Välj en mapp för att börja</span>
+            <span id="totalSize"></span>
+        </div>
+
+        <div class="tree-container">
+            <div class="tree-header">
+                <span class="col-name" data-sort="name">
+                    Mapp / Fil 
+                    <i class="fas fa-sort sort-icon"></i>
+                </span>
+                <span class="col-size" data-sort="size">
+                    Storlek 
+                    <i class="fas fa-sort sort-icon"></i>
+                </span>
+                <span class="col-files" data-sort="files">
+                    Filer 
+                    <i class="fas fa-sort sort-icon"></i>
+                </span>
+                <span class="col-actions">Åtgärder</span>
+            </div>
+            <div class="tree-content" id="treeContent">
+                <div class="empty-state">
+                    <i class="fas fa-folder-open"></i>
+                    <h3>Ingen mapp vald</h3>
+                    <p>Välj en enhet eller ange en anpassad sökväg för att börja analysera mappar.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal för diagram -->
+    <div id="chartModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Topp 10 största mappar/filer</h2>
+            <div id="chartContainer">
+                <img id="chartImage" src="" alt="Cirkeldiagram" style="max-width: 100%; height: auto;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal för anpassad sökväg -->
+    <div id="pathModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Ange anpassad sökväg</h2>
+            <div class="modal-body">
+                <input type="text" id="pathInput" placeholder="T.ex. C:\Users\MinMapp" style="width: 100%; margin-bottom: 10px;">
+                <button id="pathOkBtn" class="btn btn-primary">OK</button>
+                <button id="pathCancelBtn" class="btn btn-secondary">Avbryt</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kontextmeny -->
+    <div id="contextMenu" class="context-menu">
+        <div class="context-item" id="openInExplorer">
+            <i class="fas fa-external-link-alt"></i> Öppna i Explorer
+        </div>
+        <div class="context-item" id="copyPath">
+            <i class="fas fa-copy"></i> Kopiera sökväg
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
