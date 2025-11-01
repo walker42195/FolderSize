@@ -1,4 +1,5 @@
 # Skriven av Fredrik Sandgren och AI 2025-08-07
+# Modifierad av Petter Sandgren och AI 2025-11-01
 import os
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
